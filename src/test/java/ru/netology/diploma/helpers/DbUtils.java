@@ -1,4 +1,4 @@
-package ru.netology.diploma;
+package ru.netology.diploma.helpers;
 
 import java.sql.*;
 
@@ -32,10 +32,6 @@ public class DbUtils {
     }
 
     public static boolean isCardNumberSaved(String cardNumber) throws SQLException {
-
-        String queryPayment = "SELECT COUNT(*) FROM payment_entity WHERE status = ?;";
-        String queryCredit = "SELECT COUNT(*) FROM credit_request_entity WHERE status = ?;";
-
         try (Connection conn = DriverManager.getConnection(dbUrl, dbUser, dbPass)) {
             DatabaseMetaData metaData = conn.getMetaData();
             try (ResultSet columns = metaData.getColumns(null, null, "payment_entity", null)) {
